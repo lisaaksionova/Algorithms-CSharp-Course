@@ -16,14 +16,20 @@ namespace Algorithms_CSharp_Course
     {
         static void Main(string[] args)
         {
-            // SpatialLocalityBench.Run();
-            // StructLayoutFootprintBench.Run();
-            // Console.WriteLine(Vector<float>.Count);
-            // SimdOneDimArrayBench.Run();
-            // BranchPredictionBench.Run();
-            // SimdAlignmentScenariosBench.RunAll();
-            // FalseSharingBench.Run();
-            TlbRandomPagesBench.Run();
+            // 100ms
+            // 5.3 s
+            // 41s
+            var ints = In.ReadInts("Data\\8kints.txt").ToArray();
+            
+            var watch = Stopwatch.StartNew();
+            
+            var triplets = ThreeSum.Count(ints);
+            
+            watch.Stop();
+            
+            Console.WriteLine($"The number of \"zero-sum\" triplets:{triplets}");
+            Console.WriteLine($"Time taken:{watch.Elapsed:g}");
+            
             Console.Read(); 
         }
 

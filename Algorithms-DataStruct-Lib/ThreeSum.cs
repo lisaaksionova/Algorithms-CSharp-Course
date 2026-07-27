@@ -8,6 +8,17 @@ namespace Algorithms_DataStruct_Lib
         {
             int n = a.Length;
             int counter = 0;
+            
+            // 1,3,-2,1,-3,0,2
+            //1,3,-2
+            //1,3,1
+            //1,3,-3
+            //1,3,0
+            //1,3,2
+            //1,-2,1
+            //1,-2,-3
+            //1,-2,0
+            //1,-2,2
 
             for (int i = 0; i < n; i++)
             {
@@ -16,13 +27,11 @@ namespace Algorithms_DataStruct_Lib
                     for (int k = j + 1; k < n; k++)
                     {
                         if (a[i] + a[j] + a[k] == 0)
-                        {
                             counter++;
-                        }
                     }
                 }
             }
-
+            
             return counter;
         }
     }
