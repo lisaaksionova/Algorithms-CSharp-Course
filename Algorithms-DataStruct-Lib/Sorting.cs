@@ -8,31 +8,29 @@ namespace Algorithms_DataStruct_Lib
     {
         public static void BubbleSort(int[] array)
         {
-            for (int partIndex = array.Length-1; partIndex > 0; partIndex--)
+            for (int partitionIndex = array.Length - 1; partitionIndex > 0; partitionIndex--)
             {
-                for (int i = 0; i < partIndex; i++)
+                for (int i = 0; i < partitionIndex; i++)
                 {
-                    if (array[i] > array[i + 1])
-                    {
-                        Swap(array, i, i + 1);
-                    }
+                    if(array[i] > array[i + 1])
+                        Swap(array, i, i+1);
                 }
             }
         }
 
         public static void SelectionSort(int[] array)
         {
-            for (int partIndex = array.Length-1; partIndex > 0; partIndex--)
+            for (int partIndex = array.Length - 1; partIndex > 0; partIndex--)
             {
-                int largestAt = 0;
+                int largesAt = 0;
                 for (int i = 1; i <= partIndex; i++)
                 {
-                    if (array[i] > array[largestAt])
+                    if (array[i] > array[largesAt])
                     {
-                        largestAt = i;
+                        largesAt = i;
                     }
                 }
-                Swap(array, largestAt, partIndex);
+                Swap(array, largesAt, partIndex);
             }
         }
 
@@ -157,9 +155,13 @@ namespace Algorithms_DataStruct_Lib
         {
             if (i == j)
                 return;
-            int temp = array[i];
+            /*int temp = array[i];
             array[i] = array[j];
-            array[j] = temp;
+            array[j] = temp;*/
+            
+            array[i] += array[j];
+            array[j] = array[i] - array[j];
+            array[i] -= array[j];
         }
     }
 }
